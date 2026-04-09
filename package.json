@@ -1,0 +1,12 @@
+{
+  "name": "sole-seeker",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @sole-seeker/web dev",
+    "build": "pnpm --filter @sole-seeker/web build",
+    "check": "pnpm -r check"
+  },
+  "pnpm": {
+    "approvedBuilds": ["better-sqlite3", "esbuild"]
+  }
+}

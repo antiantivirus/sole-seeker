@@ -1,0 +1,16 @@
+{
+  "name": "@sole-seeker/subsonic",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "subsonic-api": "^3.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

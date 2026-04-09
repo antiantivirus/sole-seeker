@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+
+# SvelteKit
+apps/web/.svelte-kit
+apps/web/build
+
+# SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Build tool cache
+vite.config.ts.timestamp-*
