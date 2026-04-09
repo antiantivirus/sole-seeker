@@ -5,10 +5,11 @@
 	type Props = {
 		tracks: Child[]
 		albumCoverArt?: string
-		queueId?: string // used to detect if this list is the active queue
+		queueId?: string
+		showAlbum?: boolean
 	}
 
-	let { tracks, albumCoverArt = '', queueId = '' }: Props = $props()
+	let { tracks, albumCoverArt = '', queueId = '', showAlbum = false }: Props = $props()
 
 	function fmt(secs: number) {
 		if (!secs) return '0:00'
@@ -18,88 +19,70 @@
 	}
 
 	const isActiveQueue = $derived(
-		queueId !== '' && player.tracks[0]?.id === tracks[0]?.id && player.tracks.length === tracks.length
+		queueId !== '' &&
+		player.tracks[0]?.id === tracks[0]?.id &&
+		player.tracks.length === tracks.length
 	)
 </script>
 
-<ol class="tracklist">
-	{#each tracks as track, i}
-		<li>
-			<button
-				class="track"
+<table>
+	<thead>
+		<tr>
+			<th class="num">#</th>
+			<th class="title">Title</th>
+			<th class="artist">Artist</th>
+			{#if showAlbum}<th class="album">Album</th>{/if}
+			<th class="duration">Duration</th>
+		</tr>
+	</thead>
+	<tbody>
+		{#each tracks as track, i}
+			<tr
 				class:active={isActiveQueue && player.index === i}
 				onclick={() => play(tracks, i, albumCoverArt)}
+				role="button"
+				tabindex="0"
+				onkeydown={(e) => e.key === 'Enter' && play(tracks, i, albumCoverArt)}
 			>
-				<span class="num">{track.track ?? i + 1}</span>
-				<span class="title">{track.title}</span>
-				<span class="artist">{track.artist}</span>
-				<span class="duration">{fmt(track.duration ?? 0)}</span>
-			</button>
-		</li>
-	{/each}
-</ol>
+				<td class="num">{track.track ?? i + 1}</td>
+				<td class="title">{track.title}</td>
+				<td class="artist">{track.artist}</td>
+				{#if showAlbum}<td class="album">{track.album}</td>{/if}
+				<td class="duration">{fmt(track.duration ?? 0)}</td>
+			</tr>
+		{/each}
+	</tbody>
+</table>
 
 <style>
-	.tracklist {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-
-	.tracklist li {
-		border-bottom: 1px solid #f0f0f0;
-	}
-
-	.track {
-		display: grid;
-		grid-template-columns: 2rem 1fr 1fr auto;
-		align-items: center;
-		gap: 0.75rem;
-		width: 100%;
-		padding: 0.625rem 0.5rem;
-		background: none;
-		border: none;
+	tbody tr {
 		cursor: pointer;
-		color: inherit;
-		text-align: left;
-		border-radius: 4px;
 	}
 
-	.track:hover {
-		background: #f5f5f5;
-	}
-
-	.track.active {
+	tbody tr.active {
 		font-weight: 600;
 	}
 
 	.num {
-		font-size: 0.875rem;
+		width: 2.5rem;
 		color: #aaa;
 		text-align: right;
 	}
 
-	.track.active .num {
+	tbody tr.active .num {
 		color: #000;
 	}
 
-	.title {
-		font-size: 0.875rem;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
+	.title { max-width: 280px; }
 
-	.artist {
-		font-size: 0.875rem;
-		color: #666;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+	.artist, .album {
+		max-width: 200px;
+		color: #555;
 	}
 
 	.duration {
-		font-size: 0.8rem;
+		width: 4rem;
+		text-align: right;
 		color: #aaa;
 		font-variant-numeric: tabular-nums;
 	}

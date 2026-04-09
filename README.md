@@ -2,7 +2,7 @@
 
 A WIP front-end for a navidrome/subsconic instance.
 
-👞👞👞👞
+👞👞👞👞👞
 
 What am I doing here?
 We are almost done now What are you doing here? Are we communicating?

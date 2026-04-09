@@ -1,6 +1,8 @@
 <script lang="ts">
+	import '../app.css'
 	import favicon from '$lib/assets/favicon.svg'
 	import Player from '$lib/components/Player.svelte'
+	import ThemePicker from '$lib/components/ThemePicker.svelte'
 	import { player } from '$lib/player.svelte.ts'
 	import { page } from '$app/state'
 
@@ -35,6 +37,9 @@
 					</li>
 				{/each}
 			</ul>
+			<div class="sidebar-footer">
+				<ThemePicker />
+			</div>
 		</nav>
 	{/if}
 
@@ -65,10 +70,14 @@
 		flex-direction: column;
 		gap: 2rem;
 		padding: 1.5rem 1rem;
-		border-right: 1px solid #eee;
+		border-right: 1px solid color-mix(in srgb, var(--color) 10%, transparent);
 		position: sticky;
 		top: 0;
 		height: 100vh;
+	}
+
+	.sidebar-footer {
+		margin-top: auto;
 	}
 
 	.logo {
@@ -92,18 +101,18 @@
 		padding: 0.375rem 0.625rem;
 		border-radius: 4px;
 		text-decoration: none;
-		color: #555;
+		color: color-mix(in srgb, var(--color) 60%, transparent);
 		font-size: 0.9rem;
 	}
 
 	li a:hover {
-		background: #f5f5f5;
-		color: #000;
+		background: color-mix(in srgb, var(--color) 6%, transparent);
+		color: var(--color);
 	}
 
 	li a.active {
-		background: #f0f0f0;
-		color: #000;
+		background: color-mix(in srgb, var(--color) 10%, transparent);
+		color: var(--color);
 		font-weight: 600;
 	}
 
