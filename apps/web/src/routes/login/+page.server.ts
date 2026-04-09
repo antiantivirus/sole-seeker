@@ -17,14 +17,20 @@ export const actions = {
 			return fail(400, { error: 'Username and password are required' })
 		}
 
+		let token: string, salt: string
 		try {
+			const { createClient } = await import('@sole-seeker/subsonic')
+			const client = createClient(NAVIDROME_URL, username, password)
 			await authenticate(NAVIDROME_URL, username, password)
+			const session = await client.navidromeSession()
+			token = session.subsonicToken
+			salt = session.subsonicSalt
 		} catch (err) {
 			console.error('[login] failed:', err)
 			return fail(401, { error: 'Invalid credentials' })
 		}
 
-		cookies.set('auth', JSON.stringify({ username, password }), {
+		cookies.set('auth', JSON.stringify({ username, password, token, salt }), {
 			path: '/',
 			httpOnly: true,
 			secure: !dev,
