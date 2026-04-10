@@ -21,3 +21,6 @@ Thumbs.db
 
 # Build tool cache
 vite.config.ts.timestamp-*
+
+# Images
+/apps/web/avatars

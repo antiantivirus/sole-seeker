@@ -4,6 +4,9 @@ A WIP front-end for a navidrome/subsconic instance.
 
 👞👞👞👞👞
 
+Sole seeker was an project first concieved at the end of 2025 at LungA School, Seyðisfjörður, East Iceland. As an attempt for a group of friends to move away from commercial streaming platforms and towards DIY, community owned music listening.
+
+<blockquote>
 What am I doing here?
 We are almost done now What are you doing here? Are we communicating?
 Am I promoting?
@@ -17,4 +20,6 @@ Maybe that's what I'm trying here. Something else than lyrics or melody It's not
 Are you aware of the context. I want to tell you something. I just want to say:
 Thank you,I love you
 
--- Jenny Hval
+</blockquote>
+
+— Jenny Hval

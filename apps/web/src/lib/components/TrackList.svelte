@@ -18,6 +18,17 @@
 		return `${m}:${s}`
 	}
 
+	const LOSSLESS = new Set(['FLAC', 'ALAC', 'WAV', 'AIFF', 'APE', 'WV', 'TTA'])
+
+	function qualityLabel(track: Child): string {
+		const suffix = (track.suffix ?? '').toUpperCase()
+		if (!suffix) return ''
+		if (LOSSLESS.has(suffix)) return suffix
+		if (track.bitRate) return `${track.bitRate}k`
+		return suffix
+	}
+
+
 	const isActiveQueue = $derived(
 		queueId !== '' &&
 		player.tracks[0]?.id === tracks[0]?.id &&
@@ -32,6 +43,7 @@
 			<th class="title">Title</th>
 			<th class="artist">Artist</th>
 			{#if showAlbum}<th class="album">Album</th>{/if}
+			<th class="quality">Quality</th>
 			<th class="duration">Duration</th>
 		</tr>
 	</thead>
@@ -48,6 +60,7 @@
 				<td class="title">{track.title}</td>
 				<td class="artist">{track.artist}</td>
 				{#if showAlbum}<td class="album">{track.album}</td>{/if}
+				<td class="quality">{qualityLabel(track)}</td>
 				<td class="duration">{fmt(track.duration ?? 0)}</td>
 			</tr>
 		{/each}
@@ -78,6 +91,14 @@
 	.artist, .album {
 		max-width: 200px;
 		color: #555;
+	}
+
+	.quality {
+		width: 4.5rem;
+		text-align: right;
+		font-size: 0.75rem;
+		font-variant-numeric: tabular-nums;
+		color: color-mix(in srgb, var(--color) 45%, transparent);
 	}
 
 	.duration {

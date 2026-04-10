@@ -102,32 +102,23 @@
 		<span class="time">{fmt(duration)}</span>
 	</div>
 
-	<div class="queue">
-		{#each tracks as t, i}
-			<button
-				class="queue-item"
-				class:active={i === index}
-				onclick={() => onIndexChange(i)}
-			>{t.title}</button>
-		{/each}
-	</div>
 </div>
 
 <style>
 	.player {
-		position: fixed;
+		position: sticky;
 		bottom: 0;
-		left: 0;
-		right: 0;
-		background: #111;
-		color: #fff;
+		background: color-mix(in srgb, var(--bg) 92%, var(--color));
+		color: var(--color);
 		display: grid;
-		grid-template-columns: auto 1fr auto auto;
+		grid-template-columns: auto 1fr auto;
 		grid-template-rows: auto auto;
 		align-items: center;
 		gap: 0.75rem 1rem;
 		padding: 0.75rem 1.5rem;
 		z-index: 100;
+		border-top: 1px solid color-mix(in srgb, var(--color) 10%, transparent);
+		backdrop-filter: blur(8px);
 	}
 
 	.thumb {
@@ -156,7 +147,7 @@
 
 	.artist {
 		font-size: 0.75rem;
-		color: #aaa;
+		color: color-mix(in srgb, var(--color) 55%, transparent);
 	}
 
 	.controls {
@@ -170,14 +161,14 @@
 	.controls button {
 		background: none;
 		border: none;
-		color: #fff;
+		color: var(--color);
 		cursor: pointer;
 		font-size: 0.875rem;
 		padding: 0.25rem 0.375rem;
 	}
 
 	.controls button:disabled {
-		color: #444;
+		color: color-mix(in srgb, var(--color) 25%, transparent);
 		cursor: default;
 	}
 
@@ -195,13 +186,13 @@
 
 	.progress input[type='range'] {
 		flex: 1;
-		accent-color: #fff;
+		accent-color: var(--color);
 		height: 3px;
 	}
 
 	.time {
 		font-size: 0.7rem;
-		color: #aaa;
+		color: color-mix(in srgb, var(--color) 55%, transparent);
 		font-variant-numeric: tabular-nums;
 		min-width: 2.5rem;
 	}
@@ -210,31 +201,4 @@
 		text-align: right;
 	}
 
-	.queue {
-		grid-column: 4;
-		grid-row: 1 / 3;
-		display: flex;
-		flex-direction: column;
-		max-height: 80px;
-		overflow-y: auto;
-		width: 180px;
-	}
-
-	.queue-item {
-		background: none;
-		border: none;
-		color: #666;
-		cursor: pointer;
-		text-align: left;
-		padding: 0.1rem 0;
-		font-size: 0.75rem;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	.queue-item.active {
-		color: #fff;
-		font-weight: 600;
-	}
 </style>

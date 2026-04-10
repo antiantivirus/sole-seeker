@@ -13,10 +13,14 @@
 	})
 
 	const navLinks = [
-		{ href: '/', label: 'Albums' },
+		{ href: '/', label: 'Home' },
+		{ href: '/albums', label: 'Albums' },
+		{ href: '/artists', label: 'Artists' },
 		{ href: '/songs', label: 'Songs' },
-		{ href: '/playlists', label: 'Playlists' }
+		{ href: '/playlists', label: 'Playlists' },
+		{ href: '/posts', label: 'Posts' }
 	]
+
 </script>
 
 <svelte:head>
@@ -27,6 +31,16 @@
 	{#if data.user}
 		<nav class="sidebar">
 			<a href="/" class="logo">Sole Seeker</a>
+			<form action="/search" method="get" class="search-form">
+				<input
+					name="q"
+					type="search"
+					placeholder="Search…"
+					value={page.url.pathname === '/search' ? (page.url.searchParams.get('q') ?? '') : ''}
+					class="search-input"
+				/>
+			</form>
+
 			<ul>
 				{#each navLinks as link}
 					<li>
@@ -38,6 +52,10 @@
 				{/each}
 			</ul>
 			<div class="sidebar-footer">
+				<a href="/profile/{data.user.username}" class="profile-link">
+					<img src="/api/avatar/{data.user.username}?v={data.avatarVersion}" alt={data.user.username} class="profile-avatar" />
+					<span>{data.displayName ?? data.user.username}</span>
+				</a>
 				<ThemePicker />
 			</div>
 		</nav>
@@ -45,18 +63,17 @@
 
 	<div class="content">
 		{@render children()}
+		{#if player.tracks.length && player.streamAuth}
+			<Player
+				tracks={player.tracks}
+				index={player.index}
+				albumCoverArt={player.albumCoverArt}
+				streamAuth={player.streamAuth}
+				onIndexChange={(i) => (player.index = i)}
+			/>
+		{/if}
 	</div>
 </div>
-
-{#if player.tracks.length && player.streamAuth}
-	<Player
-		tracks={player.tracks}
-		index={player.index}
-		albumCoverArt={player.albumCoverArt}
-		streamAuth={player.streamAuth}
-		onIndexChange={(i) => (player.index = i)}
-	/>
-{/if}
 
 <style>
 	.app {
@@ -78,6 +95,29 @@
 
 	.sidebar-footer {
 		margin-top: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.profile-link {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		text-decoration: none;
+		color: inherit;
+		font-size: 0.85rem;
+		font-weight: 600;
+		padding: 0.25rem 0;
+	}
+
+	.profile-link:hover { text-decoration: none; opacity: 0.8; }
+
+	.profile-avatar {
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		object-fit: cover;
 	}
 
 	.logo {
@@ -86,6 +126,21 @@
 		text-decoration: none;
 		color: inherit;
 	}
+
+	.search-form { display: contents; }
+
+	.search-input {
+		width: 100%;
+		padding: 0.375rem 0.625rem;
+		border: 1px solid color-mix(in srgb, var(--color) 15%, transparent);
+		border-radius: 4px;
+		background: color-mix(in srgb, var(--color) 5%, transparent);
+		color: inherit;
+		font-size: 0.85rem;
+	}
+
+	.search-input::placeholder { color: color-mix(in srgb, var(--color) 35%, transparent); }
+	.search-input:focus { outline: none; border-color: color-mix(in srgb, var(--color) 40%, transparent); }
 
 	ul {
 		list-style: none;
